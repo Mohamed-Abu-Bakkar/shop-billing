@@ -88,6 +88,56 @@
   }
 }
 
+/* Consistent, readable form controls across every screen (including raw HTML fields). */
+@layer base {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+  textarea,
+  select {
+    color: hsl(var(--foreground)) !important;
+    -webkit-text-fill-color: hsl(var(--foreground));
+    caret-color: hsl(var(--accent));
+    background-color: hsl(var(--card));
+    border-color: hsl(var(--input));
+    border-radius: 0.625rem;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"])::placeholder,
+  textarea::placeholder {
+    color: hsl(var(--muted-foreground)) !important;
+    -webkit-text-fill-color: hsl(var(--muted-foreground));
+    opacity: 1;
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: hsl(var(--accent));
+    box-shadow: 0 0 0 3px hsl(var(--accent) / 0.16);
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    color: hsl(var(--muted-foreground)) !important;
+    background-color: hsl(var(--muted)) !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+
+  input[type="date"],
+  input[type="time"],
+  input[type="datetime-local"] {
+    color-scheme: light;
+  }
+
+  select option {
+    color: hsl(var(--foreground));
+    background: hsl(var(--card));
+  }
+}
+
 /* Print Styles */
 @media print {
   @page {
