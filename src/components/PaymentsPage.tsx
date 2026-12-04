@@ -59,7 +59,7 @@ export default function PaymentsPage({ onBack }: PaymentsPageProps) {
         </LoadingButton>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 px-4 py-3 border-b border-border bg-muted/30">
+      <div className="payment-metrics grid grid-cols-2 gap-3 px-4 py-3 border-b border-border bg-muted/30">
         <div className="card-surface rounded-xl p-3">
           <div className="text-xs text-muted-foreground uppercase tracking-wider">Total Received</div>
           <div className="mono-num text-lg font-semibold text-success mt-1">₹{totalReceived.toLocaleString('en-IN')}</div>
@@ -77,7 +77,7 @@ export default function PaymentsPage({ onBack }: PaymentsPageProps) {
 
       <div className="flex-1 overflow-y-auto divide-y divide-border">
         {filtered.map((p) => (
-          <div key={p.id} className="px-4 py-3 flex items-center justify-between text-sm">
+          <div key={p.id} className="payment-history-row px-4 py-3 flex items-center justify-between text-sm">
             <div>
               <span className="font-medium">{p.customerName}</span>
               <span className="text-xs text-muted-foreground ml-2">{new Date(p.createdAt).toLocaleDateString('en-IN')}</span>
