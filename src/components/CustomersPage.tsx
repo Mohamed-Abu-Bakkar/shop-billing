@@ -73,7 +73,7 @@ export default function CustomersPage({ onBack }: CustomersPageProps) {
 
       {selectedCust ? (
         <div className="flex-1 overflow-y-auto p-4 space-y-4">
-          <div className="grid grid-cols-3 gap-3">
+          <div className="customer-detail-grid grid grid-cols-3 gap-3">
             <div className="card-surface rounded-xl p-4">
               <div className="text-xs text-muted-foreground uppercase tracking-wider">Total Credit</div>
               <div className="mono-num text-xl font-semibold text-warning mt-1">₹{selectedCust.totalCredit.toLocaleString('en-IN')}</div>
