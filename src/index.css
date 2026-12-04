@@ -97,3 +97,31 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{c
 @media(min-width:681px) {
   .inventory-mobile-list,.customer-mobile-list { display:none; }
 }
+
+/* POS cart and account detail refinements */
+.bill-item-row { padding:13px 14px; }
+.bill-item-controls input { min-width:0; }
+.bill-checkout { background:#fff; }
+.customer-results table,.inventory-results table { min-width:760px; }
+@media(max-width:680px) {
+  .bill-item-row { padding:13px 12px; }
+  .bill-item-controls { display:grid;grid-template-columns:38px minmax(46px,1fr) 38px 8px minmax(66px,1.2fr) 8px minmax(48px,.8fr) 20px;gap:5px;align-items:center; }
+  .bill-item-controls>button { width:36px;height:36px;min-height:36px;border-radius:9px;font-size:16px; }
+  .bill-item-controls input { width:100%;min-height:38px;padding:4px 5px;text-align:center;font-size:12px; }
+  .bill-item-controls>span:last-child { grid-column:1/-1;text-align:right;font-size:13px;margin-top:2px; }
+  .bill-checkout { padding:14px 13px; }
+  .bill-checkout .flex.gap-1\.5 { gap:6px; }
+  .bill-checkout button { min-height:42px; }
+  .billing-columns>div:first-child>div:nth-child(2) input { min-height:46px; }
+  .billing-columns>div:first-child>div:nth-child(2) { padding:11px 12px; }
+  .billing-columns>div:first-child .card-elevated { max-height:34dvh; }
+  .customer-results + div { min-width:0; }
+  .customer-results .customer-mobile-list { padding:10px 12px; }
+  .customer-results .customer-desktop-table { overflow-x:auto; }
+  .customer-detail-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .customer-detail-grid>div:last-child { grid-column:1/-1; }
+  .payment-history-row { display:flex; }
+  .payment-history-row>div { display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px; }
+  .payment-history-row>div>span { margin-left:0!important; }
+  .app-content .fixed.inset-0 { padding-top:24px; }
+}
