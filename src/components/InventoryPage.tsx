@@ -82,7 +82,27 @@ export default function InventoryPage({ onBack }: InventoryPageProps) {
         </div>
       </div>
 
-      <div className="flex-1 overflow-y-auto">
+      <div className="flex-1 overflow-y-auto inventory-results">
+        <div className="inventory-mobile-list">
+          {filtered.map(item => (
+            <article key={item.id} className="inventory-mobile-card" onClick={() => { setEditItem(item); setShowForm(true); }}>
+              <div className="inventory-mobile-main">
+                <div className="min-w-0"><strong>{item.name}</strong><small>{item.brand || 'No brand'} · {item.category}</small></div>
+                <span className={item.stock <= item.minStock ? 'inventory-stock low' : 'inventory-stock'}>{item.stock} {item.unit}</span>
+              </div>
+              <div className="inventory-mobile-prices"><span>Purchase <b>₹{item.purchasePrice.toLocaleString('en-IN')}</b></span><span>Retail <b>₹{item.retailPrice.toLocaleString('en-IN')}</b></span><span>Wholesale <b>₹{item.wholesalePrice.toLocaleString('en-IN')}</b></span></div>
+              <div className="inventory-mobile-actions">
+                <span className={item.stock <= item.minStock ? 'inventory-alert' : 'inventory-healthy'}>{item.stock <= item.minStock ? 'Low stock' : 'In stock'}</span>
+                <div>
+                  <LoadingButton onClick={(e) => { e.stopPropagation(); setEditItem(item); setShowForm(true); }} className="mobile-row-action edit"><Pencil size={16} /> Edit</LoadingButton>
+                  <LoadingButton onClick={(e) => { e.stopPropagation(); void handleDelete(item.id); }} className="mobile-row-action delete"><Trash2 size={16} /> Delete</LoadingButton>
+                </div>
+              </div>
+            </article>
+          ))}
+          {filtered.length === 0 && <div className="mobile-empty-state">No items match your search.</div>}
+        </div>
+        <div className="inventory-desktop-table">
         <table className="w-full text-sm">
           <thead className="bg-muted/50 sticky top-0">
             <tr className="text-left text-xs text-muted-foreground uppercase tracking-wider">
@@ -119,6 +139,7 @@ export default function InventoryPage({ onBack }: InventoryPageProps) {
           </tbody>
         </table>
         {filtered.length === 0 && <div className="p-8 text-center text-muted-foreground text-sm">No items found</div>}
+        </div>
       </div>
 
       {showForm && <ItemForm item={editItem} onSave={handleSave} onClose={() => { setShowForm(false); setEditItem(null); }} />}
