@@ -567,12 +567,12 @@ export default function BillingScreen({ onBack, items = [], customers = [], invo
             ) : (
               <div className="divide-y divide-border">
                 {billItems.map((billItem) => (
-                  <div key={billItem.itemId} className="px-3 py-2.5 text-sm">
+                  <div key={billItem.itemId} className="bill-item-row px-3 py-2.5 text-sm">
                     <div className="flex items-center justify-between">
                       <span className="font-medium truncate flex-1">{billItem.name}</span>
                       <LoadingButton onClick={() => removeFromBill(billItem.itemId)} className="text-danger text-xs ml-2 hover:underline">×</LoadingButton>
                     </div>
-                    <div className="flex items-center gap-2 mt-1.5">
+                    <div className="bill-item-controls flex items-center gap-2 mt-1.5">
                       <LoadingButton onClick={() => updateQty(billItem.itemId, -1)} className="w-6 h-6 rounded bg-muted text-foreground text-xs flex items-center justify-center hover:bg-secondary">−</LoadingButton>
                       <input
                         type="number"
@@ -598,7 +598,7 @@ export default function BillingScreen({ onBack, items = [], customers = [], invo
             )}
           </div>
 
-          <div className="border-t border-border p-3 space-y-3">
+          <div className="bill-checkout border-t border-border p-3 space-y-3">
             {totalDiscount > 0 && (
               <div className="flex justify-between text-xs text-muted-foreground">
                 <span>Subtotal</span>
