@@ -335,7 +335,7 @@ export default function BillingScreen({ onBack, items = [], customers = [], invo
   };
 
   return (
-    <div className="h-screen flex flex-col animate-slide-in">
+    <div className="h-screen flex flex-col animate-slide-in billing-workspace">
       <div className="flex items-center justify-between px-4 py-2 border-b border-border bg-card">
         <div className="flex items-center gap-3">
           <LoadingButton onClick={onBack} className="text-muted-foreground hover:text-foreground text-sm">← Back</LoadingButton>
@@ -372,7 +372,7 @@ export default function BillingScreen({ onBack, items = [], customers = [], invo
         </div>
       </div>
 
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden billing-columns">
         <div className="flex-[3] flex flex-col border-r border-border">
           {mode === 'Wholesale' && (
             <div className="p-3 border-b border-border bg-muted/30">
