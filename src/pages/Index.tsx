@@ -8,19 +8,21 @@ import InventoryPage from '@/components/InventoryPage';
 import CustomersPage from '@/components/CustomersPage';
 import ReportsPage from '@/components/ReportsPage';
 import PaymentsPage from '@/components/PaymentsPage';
+import InvoicesPage from '@/components/InvoicesPage';
 import { store } from '@/lib/store';
 import { BarChart3, Boxes, CreditCard, FileText, LayoutDashboard, Menu, Plus, Users, Wallet, X, Zap } from 'lucide-react';
 
-type Page = 'dashboard' | 'billing' | 'inventory' | 'customers' | 'reports' | 'payments';
+type Page = 'dashboard' | 'billing' | 'inventory' | 'customers' | 'reports' | 'payments' | 'invoices';
 const nav = [
   { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
   { id: 'billing', label: 'New bill', icon: Plus },
   { id: 'inventory', label: 'Items & stock', icon: Boxes },
   { id: 'customers', label: 'Customers', icon: Users },
   { id: 'payments', label: 'Payments', icon: Wallet },
+  { id: 'invoices', label: 'Sales & invoices', icon: FileText },
   { id: 'reports', label: 'Reports', icon: BarChart3 },
 ] as const;
-const titles: Record<Page, string> = { dashboard: 'Overview', billing: 'Create a bill', inventory: 'Items & stock', customers: 'Customers', payments: 'Payments', reports: 'Business reports' };
+const titles: Record<Page, string> = { dashboard: 'Overview', billing: 'Create a bill', inventory: 'Items & stock', customers: 'Customers', payments: 'Payments', reports: 'Business reports', invoices: 'Sales & invoices' };
 
 export default function Index() {
   const [page, setPage] = useState<Page>('dashboard');
@@ -46,6 +48,7 @@ export default function Index() {
     : page === 'inventory' ? <InventoryPage {...common} />
     : page === 'customers' ? <CustomersPage {...common} />
     : page === 'payments' ? <PaymentsPage {...common} customers={customers} payments={payments} invoices={invoices} />
+    : page === 'invoices' ? <InvoicesPage invoices={invoices} onBack={common.onBack} />
     : page === 'reports' ? <ReportsPage {...common} invoices={invoices} items={items} customers={customers} payments={payments} />
     : <Dashboard invoices={invoices} items={items} customers={customers} payments={payments} customerCount={customers?.length ?? 0} itemCount={items?.length ?? 0} onNavigate={go} />;
   const ready = invoices !== undefined && customers !== undefined && items !== undefined && payments !== undefined;
@@ -60,7 +63,7 @@ export default function Index() {
       <header className={`app-topbar ${page !== 'dashboard' ? 'subpage-topbar' : ''}`}><div className="topbar-title"><span className="mobile-brand-mark"><Zap size={18} /></span><div><span className="eyebrow">SRI MAHALINGAM ELECTRICALS</span><h1>{titles[page]}</h1></div></div><div className="topbar-actions"><span className="topbar-date">{new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</span><button className="topbar-new-bill" onClick={() => go('billing')}><Plus size={16} /> New bill</button></div></header>
       <main className="app-content">{!ready && page === 'dashboard' ? <div className="loading-state"><span className="loading-spinner" /><strong>Preparing your workspace</strong><span>Syncing your shop data…</span></div> : content}</main>
       <nav className="mobile-bottom-nav">{nav.slice(0, 4).map(({ id, icon: Icon }) => <button key={id} onClick={() => go(id)} className={page === id ? 'active' : ''}><Icon size={19} /><span>{id === 'dashboard' ? 'Home' : id === 'billing' ? 'Billing' : id === 'inventory' ? 'Items' : 'People'}</span></button>)}<button onClick={() => setMoreOpen(v => !v)} className={moreOpen || page === 'payments' || page === 'reports' ? 'active' : ''}>{moreOpen ? <X size={19} /> : <Menu size={19} />}<span>More</span></button></nav>
-      {moreOpen && <><button className="mobile-menu-backdrop" aria-label="Close menu" onClick={() => setMoreOpen(false)} /><div className="mobile-more-menu"><button onClick={() => go('payments')}><CreditCard size={18} /> Payments</button><button onClick={() => go('reports')}><FileText size={18} /> Reports</button></div></>}
+      {moreOpen && <><button className="mobile-menu-backdrop" aria-label="Close menu" onClick={() => setMoreOpen(false)} /><div className="mobile-more-menu"><button onClick={() => go('invoices')}><FileText size={18} /> Sales & invoices</button><button onClick={() => go('payments')}><CreditCard size={18} /> Payments</button><button onClick={() => go('reports')}><FileText size={18} /> Reports</button></div></>}
     </div>
   </div>;
 }
