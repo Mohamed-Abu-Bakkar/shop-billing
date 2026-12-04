@@ -30,3 +30,12 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{c
   .billing-workspace .card-elevated { max-width: calc(100vw - 28px); }
   .app-content .overflow-y-auto { overflow-x: auto; }
 }
+
+@media (min-width: 681px) {
+  .app-topbar.subpage-topbar { display: none; }
+  .app-content > .h-screen { min-height: 100vh; }
+}
+@media (max-width: 680px) {
+  .app-topbar.subpage-topbar { display: none; }
+  .app-content > .h-screen { min-height: calc(100dvh - 68px); }
+}
