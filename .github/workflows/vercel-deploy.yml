@@ -1,0 +1,33 @@
+name: Authorized Vercel Deployment
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check pushed commit messages
+        id: marker
+        shell: bash
+        run: |
+          if jq -e '[.commits[].message] | any(contains("[deploy]"))' "$GITHUB_EVENT_PATH" >/dev/null; then
+            echo "authorized=true" >> "$GITHUB_OUTPUT"
+            echo "Found [deploy] marker; triggering Vercel."
+          else
+            echo "authorized=false" >> "$GITHUB_OUTPUT"
+            echo "No [deploy] marker; deployment skipped."
+          fi
+
+      - name: Trigger Vercel Deploy Hook
+        if: steps.marker.outputs.authorized == 'true'
+        env:
+          VERCEL_DEPLOY_HOOK_URL: ${{ secrets.VERCEL_DEPLOY_HOOK_URL }}
+        run: |
+          test -n "$VERCEL_DEPLOY_HOOK_URL"
+          curl --fail --silent --show-error --request POST "$VERCEL_DEPLOY_HOOK_URL"
