@@ -1,7 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery } from 'convex/react';
 import { api } from '@convex/_generated/api';
-import { store } from '@/lib/store';
 import type { Customer, Invoice, Item, Payment } from '@/types';
 import Dashboard from '@/components/Dashboard';
 import BillingScreen from '@/components/BillingScreen';
@@ -9,72 +8,59 @@ import InventoryPage from '@/components/InventoryPage';
 import CustomersPage from '@/components/CustomersPage';
 import ReportsPage from '@/components/ReportsPage';
 import PaymentsPage from '@/components/PaymentsPage';
-// import InvoicesPage from '@/components/InvoicesPage';
-import { Badge } from '@/components/ui/badge';
+import { store } from '@/lib/store';
+import { BarChart3, Boxes, CreditCard, FileText, LayoutDashboard, Menu, Plus, Users, Wallet, X, Zap } from 'lucide-react';
 
-type Page = 'dashboard' | 'billing' | 'inventory' | 'customers' | 'reports' | 'payments' | 'invoices';
+type Page = 'dashboard' | 'billing' | 'inventory' | 'customers' | 'reports' | 'payments';
+const nav = [
+  { id: 'dashboard', label: 'Overview', icon: LayoutDashboard },
+  { id: 'billing', label: 'New bill', icon: Plus },
+  { id: 'inventory', label: 'Items & stock', icon: Boxes },
+  { id: 'customers', label: 'Customers', icon: Users },
+  { id: 'payments', label: 'Payments', icon: Wallet },
+  { id: 'reports', label: 'Reports', icon: BarChart3 },
+] as const;
+const titles: Record<Page, string> = { dashboard: 'Overview', billing: 'Create a bill', inventory: 'Items & stock', customers: 'Customers', payments: 'Payments', reports: 'Business reports' };
 
-const Index = () => {
+export default function Index() {
   const [page, setPage] = useState<Page>('dashboard');
-
-  // Fetch all data once to avoid refetching on navigation
+  const [moreOpen, setMoreOpen] = useState(false);
   const invoices = useQuery(api.shop.listInvoices, {}) as Invoice[] | undefined;
   const customers = useQuery(api.shop.listCustomers, {}) as Customer[] | undefined;
   const items = useQuery(api.shop.listItems, {}) as Item[] | undefined;
   const payments = useQuery(api.shop.listPayments, {}) as Payment[] | undefined;
-
-  const customerCount = customers?.length ?? 0;
-  const itemCount = items?.length ?? 0;
-
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      const targetTag = document.activeElement?.tagName;
-      const isTyping = targetTag === 'INPUT' || targetTag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true';
-
-      if (isTyping) return;
-
-      if (e.ctrlKey && (e.key === 'b' || e.key === 'B')) {
-        e.preventDefault();
-        setPage('dashboard');
-        return;
-      }
-
-      if (e.key === 'n' && !e.ctrlKey && !e.altKey && !e.metaKey) {
-        e.preventDefault();
-        setPage('billing');
-      }
+      const tag = document.activeElement?.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || document.activeElement?.getAttribute('contenteditable') === 'true') return;
+      if (e.key.toLowerCase() === 'n' && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); setPage('billing'); }
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'b') { e.preventDefault(); setPage('dashboard'); }
+      if (e.key === 'Escape') setMoreOpen(false);
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
   }, []);
-
-  const goHome = () => setPage('dashboard');
-
-  const commonProps = { invoices, customers, items, payments };
-
-  if (page === 'billing') return <BillingScreen {...commonProps} onBack={goHome} />;
-  if (page === 'inventory') return <InventoryPage {...commonProps} onBack={goHome} />;
-  if (page === 'customers') return <CustomersPage {...commonProps} onBack={goHome} />;
-  if (page === 'reports') return <ReportsPage {...commonProps} onBack={goHome} />;
-  if (page === 'payments') return <PaymentsPage {...commonProps} onBack={goHome} />;
-  // if (page === 'invoices') return <InvoicesPage {...commonProps} onBack={goHome} />;
-
-  return (
-    <div className="min-h-screen bg-background">
-      <header className="border-b border-border bg-card px-4 py-3 flex items-center justify-between gap-4">
-        <div>
-          <h1 className="heading text-lg tracking-tight">{store.name}</h1>
-          <p className="text-xs text-muted-foreground">{store.tagline}</p>
-        </div>
-        <div className="flex items-center gap-2">
-          <Badge variant="secondary" className="rounded-full px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-[0.18em]">
-            by {store.partnerName}
-          </Badge>
-        </div>
-      </header>
-      <Dashboard invoices={invoices} items={items} customerCount={customerCount} itemCount={itemCount} onNavigate={(p) => setPage(p as Page)} />
+  const go = (p: string) => { setPage(p as Page); setMoreOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }); };
+  const common = { onBack: () => go('dashboard') };
+  const content = page === 'billing' ? <BillingScreen {...common} items={items} customers={customers} invoices={invoices} payments={payments} />
+    : page === 'inventory' ? <InventoryPage {...common} />
+    : page === 'customers' ? <CustomersPage {...common} />
+    : page === 'payments' ? <PaymentsPage {...common} customers={customers} payments={payments} invoices={invoices} />
+    : page === 'reports' ? <ReportsPage {...common} invoices={invoices} items={items} customers={customers} payments={payments} />
+    : <Dashboard invoices={invoices} items={items} customers={customers} payments={payments} customerCount={customers?.length ?? 0} itemCount={items?.length ?? 0} onNavigate={go} />;
+  const ready = invoices !== undefined && customers !== undefined && items !== undefined && payments !== undefined;
+  return <div className="app-shell">
+    <aside className="app-sidebar">
+      <button className="brand-lockup" onClick={() => go('dashboard')}><span className="brand-mark"><Zap size={21} /></span><span><strong>{store.name}</strong><small>RETAIL MANAGEMENT</small></span></button>
+      <div className="sidebar-section-label">WORKSPACE</div>
+      <nav className="sidebar-nav">{nav.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => go(id)} className={`sidebar-link ${page === id ? 'active' : ''}`}><Icon size={18} /><span>{label}</span>{id === 'billing' && <kbd>N</kbd>}</button>)}</nav>
+      <div className="sidebar-bottom"><div className="store-status"><span className="status-dot" /><span><strong>Workspace ready</strong><small>Live business data</small></span></div><div className="sidebar-partner">Powered by <strong>{store.partnerName}</strong></div></div>
+    </aside>
+    <div className="app-main">
+      <header className="app-topbar"><div className="topbar-title"><span className="mobile-brand-mark"><Zap size={18} /></span><div><span className="eyebrow">SRI MAHALINGAM ELECTRICALS</span><h1>{titles[page]}</h1></div></div><div className="topbar-actions"><span className="topbar-date">{new Date().toLocaleDateString('en-IN', { weekday: 'short', day: '2-digit', month: 'short', year: 'numeric' })}</span><button className="topbar-new-bill" onClick={() => go('billing')}><Plus size={16} /> New bill</button></div></header>
+      <main className="app-content">{!ready && page === 'dashboard' ? <div className="loading-state"><span className="loading-spinner" /><strong>Preparing your workspace</strong><span>Syncing your shop data…</span></div> : content}</main>
+      <nav className="mobile-bottom-nav">{nav.slice(0, 4).map(({ id, icon: Icon }) => <button key={id} onClick={() => go(id)} className={page === id ? 'active' : ''}><Icon size={19} /><span>{id === 'dashboard' ? 'Home' : id === 'billing' ? 'Billing' : id === 'inventory' ? 'Items' : 'People'}</span></button>)}<button onClick={() => setMoreOpen(v => !v)} className={moreOpen || page === 'payments' || page === 'reports' ? 'active' : ''}>{moreOpen ? <X size={19} /> : <Menu size={19} />}<span>More</span></button></nav>
+      {moreOpen && <><button className="mobile-menu-backdrop" aria-label="Close menu" onClick={() => setMoreOpen(false)} /><div className="mobile-more-menu"><button onClick={() => go('payments')}><CreditCard size={18} /> Payments</button><button onClick={() => go('reports')}><FileText size={18} /> Reports</button></div></>}
     </div>
-  );
-};
-
-export default Index;
+  </div>;
+}
