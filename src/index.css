@@ -186,3 +186,18 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{c
  .global-search-footer{gap:10px;justify-content:space-between;padding:10px 12px}
  .global-search-footer span:last-child{display:none}
 }
+
+
+/* Keep the global search entry point available on every workspace screen. */
+@media(min-width:681px){
+ .app-topbar.subpage-topbar{display:flex;height:48px;padding:0 28px;justify-content:flex-end}
+ .app-topbar.subpage-topbar .topbar-title,.app-topbar.subpage-topbar .topbar-date,.app-topbar.subpage-topbar .topbar-new-bill{display:none}
+ .app-topbar.subpage-topbar .topbar-actions{gap:0}
+ .app-content>.h-screen{min-height:calc(100vh - 48px)}
+}
+@media(max-width:680px){
+ .app-topbar.subpage-topbar{display:flex;height:48px;padding:0 14px;justify-content:flex-end}
+ .app-topbar.subpage-topbar .topbar-title,.app-topbar.subpage-topbar .topbar-date,.app-topbar.subpage-topbar .topbar-new-bill{display:none}
+ .app-topbar.subpage-topbar .topbar-actions{gap:0}
+ .app-content>.h-screen{min-height:calc(100dvh - 48px - 68px)}
+}
