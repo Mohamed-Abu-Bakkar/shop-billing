@@ -27,7 +27,7 @@ export default function CustomersPage({ onBack, initialSearch = '' }: CustomersP
 
   const selectedCust = customers.find((customer) => customer.id === selectedCustomerId) ?? null;
   const filtered = customers.filter((customer) => {
-    const tokens = search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+    const tokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const searchable = [customer.name, customer.phone, customer.gstin ?? '', customer.address ?? '', customer.behaviorScore, customer.isElectrician ? 'electrician' : ''].join(' ').toLowerCase();
     return tokens.every(token => searchable.includes(token));
   });
