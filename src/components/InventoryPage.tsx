@@ -27,8 +27,9 @@ export default function InventoryPage({ onBack, initialSearch = '' }: InventoryP
   const removeItem = useMutation(api.shop.deleteItem);
 
   const filtered = items.filter(i => {
-    const query = search.trim().toLowerCase();
-    const matchSearch = !query || [i.name, i.brand, i.category, i.unit, ...i.alternates].some(value => value.toLowerCase().includes(query));
+    const tokens = search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+    const searchable = [i.name, i.brand, i.category, i.unit, ...i.alternates].join(' ').toLowerCase();
+    const matchSearch = tokens.every(token => searchable.includes(token));
     if (filter === 'low') return matchSearch && i.stock <= i.minStock;
     if (filter === 'dead') {
       const daysSince = i.lastSoldAt ? (Date.now() - new Date(i.lastSoldAt).getTime()) / 86400000 : 999;
