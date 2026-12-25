@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'convex/react';
 import { BehaviorScore, Client, Customer, Invoice } from '@/types';
 import { generateId } from '@/lib/id';
@@ -9,15 +9,17 @@ import { LoadingButton } from './ui/loading-button';
 
 interface CustomersPageProps {
   onBack: () => void;
+  initialSearch?: string;
 }
 
-export default function CustomersPage({ onBack }: CustomersPageProps) {
+export default function CustomersPage({ onBack, initialSearch = '' }: CustomersPageProps) {
   const customers = (useQuery(api.shop.listCustomers, {}) ?? []) as Customer[];
   const invoices = (useQuery(api.shop.listInvoices, {}) ?? []) as Invoice[];
   const createCustomer = useMutation(api.shop.createCustomer);
   const saveCustomer = useMutation(api.shop.updateCustomer);
   const deleteCustomer = useMutation(api.shop.deleteCustomer);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
+  useEffect(() => setSearch(initialSearch), [initialSearch]);
   const [showForm, setShowForm] = useState(false);
   const [editCust, setEditCust] = useState<Customer | null>(null);
   const [selectedCustomerId, setSelectedCustomerId] = useState<string | null>(null);
@@ -25,7 +27,7 @@ export default function CustomersPage({ onBack }: CustomersPageProps) {
 
   const selectedCust = customers.find((customer) => customer.id === selectedCustomerId) ?? null;
   const filtered = customers.filter((customer) =>
-    customer.name.toLowerCase().includes(search.toLowerCase()) || customer.phone.includes(search),
+    !search.trim() || [customer.name, customer.phone, customer.gstin ?? '', customer.address ?? '', customer.behaviorScore].some(value => value.toLowerCase().includes(search.trim().toLowerCase())),
   );
   const customerInvoices = selectedCust ? invoices.filter((invoice) => invoice.customerId === selectedCust.id) : [];
   const unpaidInvoices = customerInvoices.filter((invoice) => invoice.status !== 'Paid');
