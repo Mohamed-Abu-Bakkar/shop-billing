@@ -49,7 +49,7 @@ export default function InventoryPage({ onBack, initialSearch = '' }: InventoryP
       return matchSearch && daysSince > 60;
     }
     return matchSearch;
-  });
+  }).sort((a, b) => itemSearchRank(search, [a.name, a.brand, a.category, a.unit, ...a.alternates]) - itemSearchRank(search, [b.name, b.brand, b.category, b.unit, ...b.alternates]));
 
   const handleSave = async (item: Item) => {
     const { _creationTime, _id, ...itemData } = item;
