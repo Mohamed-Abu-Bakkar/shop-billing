@@ -88,13 +88,13 @@ export default function BillingScreen({ onBack, items = [], customers = [], invo
     setClientSearch('');
   }, [selectedCustomerId]);
 
-  const itemSearchTokens = search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const itemSearchTokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filteredItems = items.filter((item) => {
     const searchable = [item.name, item.brand, item.category, item.unit, ...item.alternates].join(' ').toLowerCase();
     return itemSearchTokens.every(token => searchable.includes(token));
   }).slice(0, 20);
 
-  const customerSearchTokens = customerSearch.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const customerSearchTokens = customerSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filteredCustomers = customers.filter((customer) => {
     const searchable = [customer.name, customer.phone, normalizeGstin(customer.gstin), customer.address ?? '', customer.isElectrician ? 'electrician' : ''].join(' ').toLowerCase();
     return customerSearchTokens.every(token => searchable.includes(token) || normalizeGstin(customer.gstin).includes(normalizeGstin(token)));
