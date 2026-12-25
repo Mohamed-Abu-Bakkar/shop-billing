@@ -170,17 +170,17 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-2 sm:p-4">
-      <div className="bg-white max-w-4xl w-full max-h-[calc(100dvh-1rem)] sm:max-h-[90vh] min-w-0 overflow-x-hidden overflow-y-auto rounded-lg shadow-2xl">
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
+      <div className="bg-white max-w-4xl w-full max-h-[90vh] overflow-y-auto rounded-lg shadow-2xl">
         {/* Print Template */}
-        <div id="bill-template" className="w-full min-w-0 p-4 sm:p-8">
+        <div id="bill-template" className="p-8">
           {/* Header */}
           <div className="border-b-4 border-primary pb-6 mb-6">
             <div className="">
               {type === 'bill' && (
                 // make the below container centered vertically with the invoice details on the right
-                <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between min-w-0">
-                  <h1 className="text-2xl sm:text-3xl font-bold text-primary mb-2 break-words min-w-0">{store.name}</h1>
+                <div className="flex justify-between ">
+                  <h1 className="text-3xl font-bold text-primary mb-2">{store.name}</h1>
                   <div className="text font-bold text-primary mb-2">
                     {invoice.invoiceNo}
                   </div>
@@ -192,7 +192,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
                   <p className="text-lg text-gray-600 mb-1">Materials Estimate</p>
                 </div>
               )}
-              <div className="flex flex-col gap-3 sm:flex-row sm:justify-between min-w-0">
+              <div className="flex justify-between">
                 <div>
                   {/* <p className="text-lg text-gray-600 mb-1">Plumbing Store</p> */}
                   <p className="text-sm text-gray-500">GSTIN: {store.gstin}</p>
@@ -220,7 +220,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
           {/* Customer Details */}
                     <div className="border-t border-gray-300 pt-6">
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-8 mb-6 min-w-0">
+          <div className="grid grid-cols-2 gap-8 mb-6">
             <div>
               <h3 className="text-lg font-semibold mb-3 text-gray-800">Bill To:</h3>
               <div className="space-y-1">
@@ -278,15 +278,15 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
 
           {/* Items Table */}
           <div className="mb-6">
-            <table className="w-full table-fixed border-collapse border border-gray-300">
+            <table className="w-full border-collapse border border-gray-300">
               <thead>
                 <tr className="bg-gray-100">
-                  <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-left text-xs font-semibold">S.No</th>
+                  <th className="border border-gray-300 px-2 py-1 text-left text-xs font-semibold">S.No</th>
                   <th className="border border-gray-300 px-2 py-1 text-left text-xs font-semibold">Item Description</th>
                   <th className="border border-gray-300 px-2 py-1 text-center text-xs font-semibold">Qty/Unit</th>
-                  <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Rate</th>
+                  <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Rate</th>
                   {hasDiscount && (
-                    <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Disc</th>
+                    <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Disc</th>
                   )}
                   <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Amount</th>
                 </tr>
@@ -299,7 +299,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
 
                   return (
                     <tr key={item.itemId} className="hover:bg-gray-50">
-                      <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-center text-xs">{index + 1}</td>
+                      <td className="border border-gray-300 px-2 py-1 text-center text-xs">{index + 1}</td>
                       <td className="border border-gray-300 px-2 py-1">
                         <div>
                           <div className="font-medium">{item.name}</div>
@@ -318,9 +318,9 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
                       <td className="border border-gray-300 px-2 py-1 text-center">
                         {item.qty} {itemDetails?.unit || 'pc'}
                       </td>
-                      <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right">{formatCurrency(item.price)}</td>
+                      <td className="border border-gray-300 px-2 py-1 text-right">{formatCurrency(item.price)}</td>
                       {hasDiscount && (
-                        <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right">
+                        <td className="border border-gray-300 px-2 py-1 text-right">
                           {item.discount > 0 ? `${item.discount}% (${formatCurrency(discountAmount)})` : '-'}
                         </td>
                       )}
@@ -373,7 +373,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
 
           {/* Footer */}
           <div className="border-t border-gray-300 pt-6">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8 text-sm text-gray-600">
+            <div className="grid grid-cols-2 gap-8 text-sm text-gray-600">
               <div>
                 <h4 className="font-semibold mb-2">Terms & Conditions:</h4>
                 <ul className="space-y-1 text-xs">
@@ -395,7 +395,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
                   )}
                 </ul>
               </div>
-              <div className="text-left sm:text-right mt-2 sm:mt-8">
+              <div className="text-right mt-8">
                 <div className="mt-8 ">
                   <div className="border-b border-gray-400 w-48 ml-auto mb-2"></div>
                   <p className="text-sm">Authorized Signature</p>
@@ -411,7 +411,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
         </div>
 
         {/* Action Buttons - Hidden in print */}
-        <div className="print:hidden bg-gray-50 px-3 sm:px-6 py-4 border-t border-gray-200 rounded-b-lg flex flex-col sm:flex-row gap-3 sm:justify-between">
+        <div className="print:hidden bg-gray-50 px-6 py-4 border-t border-gray-200 rounded-b-lg flex justify-between">
           <div className="flex items-center gap-2">
             <LoadingButton
               onClick={onClose}
@@ -429,7 +429,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
               <LoadingButton onClick={() => setConfirmDelete(true)} className="px-3 py-2 text-xs rounded bg-red-100 text-red-700 hover:bg-red-200 transition-colors">Delete</LoadingButton>
             )}
           </div>
-          <div className="flex justify-end">
+          <div className="space-x-2">
             <LoadingButton
               onClick={handlePrint}
               className="px-6 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 transition-colors"
