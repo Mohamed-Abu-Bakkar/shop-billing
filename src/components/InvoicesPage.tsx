@@ -1,15 +1,17 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Invoice } from '@/types';
 import BillTemplate from './BillTemplate';
 import { FileText, Search } from 'lucide-react';
 
-export default function InvoicesPage({ invoices = [], onBack }: { invoices?: Invoice[]; onBack: () => void }) {
-  const [search, setSearch] = useState('');
+export default function InvoicesPage({ invoices = [], onBack, initialSearch = '' }: { invoices?: Invoice[]; onBack: () => void; initialSearch?: string }) {
+  const [search, setSearch] = useState(initialSearch);
+  useEffect(() => setSearch(initialSearch), [initialSearch]);
   const [filter, setFilter] = useState<'all' | 'paid' | 'pending'>('all');
   const [selected, setSelected] = useState<Invoice | null>(null);
   const filtered = useMemo(() => invoices.filter(invoice => {
     const query = search.toLowerCase();
-    const matches = invoice.invoiceNo.toLowerCase().includes(query) || (invoice.customerName || 'walk-in').toLowerCase().includes(query);
+    const searchable = [invoice.invoiceNo, invoice.customerName || 'walk-in', invoice.buyingForClient, invoice.type, invoice.status, invoice.paymentMethod, invoice.items.map(item => item.name).join(' ')].join(' ').toLowerCase();
+    const matches = !query || query.split(/\s+/).every(token => searchable.includes(token));
     const statusMatches = filter === 'all' || (filter === 'paid' ? invoice.status === 'Paid' : invoice.status !== 'Paid');
     return matches && statusMatches;
   }), [invoices, search, filter]);
