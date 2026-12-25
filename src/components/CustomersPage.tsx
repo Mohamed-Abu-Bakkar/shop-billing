@@ -26,9 +26,11 @@ export default function CustomersPage({ onBack, initialSearch = '' }: CustomersP
   const [activeTab, setActiveTab] = useState<'history' | 'clients' | 'payments'>('history');
 
   const selectedCust = customers.find((customer) => customer.id === selectedCustomerId) ?? null;
-  const filtered = customers.filter((customer) =>
-    !search.trim() || [customer.name, customer.phone, customer.gstin ?? '', customer.address ?? '', customer.behaviorScore].some(value => value.toLowerCase().includes(search.trim().toLowerCase())),
-  );
+  const filtered = customers.filter((customer) => {
+    const tokens = search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+    const searchable = [customer.name, customer.phone, customer.gstin ?? '', customer.address ?? '', customer.behaviorScore, customer.isElectrician ? 'electrician' : ''].join(' ').toLowerCase();
+    return tokens.every(token => searchable.includes(token));
+  });
   const customerInvoices = selectedCust ? invoices.filter((invoice) => invoice.customerId === selectedCust.id) : [];
   const unpaidInvoices = customerInvoices.filter((invoice) => invoice.status !== 'Paid');
 
