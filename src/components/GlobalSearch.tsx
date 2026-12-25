@@ -26,7 +26,22 @@ const matches = (query: string, fields: unknown[]) => {
   const tokens = normalize(query).split(/\s+/).filter(Boolean);
   return tokens.length > 0 && tokens.every(token => haystack.includes(token));
 };
-const money = (value: number) => '₹' + value.toLocaleString('en-IN');
+
+const normalizeItemText = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[“”″]/g, '"');
+const matchesItem = (query: string, fields: unknown[]) => {
+  const rawQuery = normalizeItemText(query).trim();
+  if (!rawQuery) return false;
+  const inchPattern = /(^|[^\\d/])(\\d+(?:\\s+\\d+)?(?:\\/\\d+)?)\\s*(?:"|in\\b|inch(?:es)?\\b)/g;
+  const measurements = [...rawQuery.matchAll(inchPattern)].map(match => match[2].replace(/\\s+/g, ''));
+  const remainingQuery = rawQuery.replace(inchPattern, ' ').replace(/["“”″]/g, ' ').replace(/\\s+/g, ' ').trim();
+  const haystack = normalizeItemText(fields.join(' '));
+  for (const measurement of measurements) {
+    const escaped = measurement.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\const money = (value: number)');
+    const exactInch = new RegExp('(^|[^\\d/])' + escaped + '\\s*(?:"|in\\b|inch(?:es)?\\b)', 'i');
+    if (!exactInch.test(haystack)) return false;
+  }
+  return remainingQuery.split(/\\s+/).filter(Boolean).every(token => haystack.includes(token));
+};\nconst money = (value: number) => '₹' + value.toLocaleString('en-IN');
 
 const tabItems: { id: SearchTab; label: string }[] = [
   { id: 'all', label: 'All' }, { id: 'items', label: 'Items' },
@@ -50,7 +65,7 @@ export default function SearchOverlay({ items, customers, invoices, payments, on
     if (!q) return [];
     const found: SearchResult[] = [];
     if (tab === 'all' || tab === 'items') items.forEach(item => {
-      if (matches(q, [item.name, item.brand, item.category, item.unit, ...item.alternates])) {
+      if (matchesItem(q, [item.name, item.brand, item.category, item.unit, ...item.alternates])) {
         found.push({ type: 'item', id: item.id, title: item.name, subtitle: [item.brand, item.category].filter(Boolean).join(' · '), meta: `${item.stock} ${item.unit} in stock · Retail ${money(item.retailPrice)}`, item });
       }
     });
