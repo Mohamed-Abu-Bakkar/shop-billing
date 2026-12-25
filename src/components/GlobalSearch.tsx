@@ -69,6 +69,10 @@ export default function SearchOverlay({ items, customers, invoices, payments, on
         found.push({ type: 'item', id: item.id, title: item.name, subtitle: [item.brand, item.category].filter(Boolean).join(' · '), meta: `${item.stock} ${item.unit} in stock · Retail ${money(item.retailPrice)}`, item });
       }
     });
+    found.sort((a, b) => {
+      if (a.type !== 'item' || b.type !== 'item') return 0;
+      return itemSearchRank(q, [a.item.name, a.item.brand, a.item.category, a.item.unit, ...a.item.alternates]) - itemSearchRank(q, [b.item.name, b.item.brand, b.item.category, b.item.unit, ...b.item.alternates]);
+    });
     if (tab === 'all' || tab === 'customers') customers.forEach(customer => {
       if (matches(q, [customer.name, customer.phone, customer.gstin, customer.address, customer.isElectrician ? 'electrician' : '', customer.behaviorScore])) {
         found.push({ type: 'customer', id: customer.id, title: customer.name, subtitle: [customer.phone, customer.isElectrician ? 'Electrician' : 'Customer'].filter(Boolean).join(' · '), meta: customer.totalCredit > 0 ? `${money(customer.totalCredit)} outstanding` : 'No outstanding balance', customer });
