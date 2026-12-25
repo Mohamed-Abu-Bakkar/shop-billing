@@ -27,7 +27,7 @@ export default function InventoryPage({ onBack, initialSearch = '' }: InventoryP
   const removeItem = useMutation(api.shop.deleteItem);
 
   const filtered = items.filter(i => {
-    const tokens = search.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+    const tokens = search.trim().toLowerCase().split(/\s+/).filter(Boolean);
     const searchable = [i.name, i.brand, i.category, i.unit, ...i.alternates].join(' ').toLowerCase();
     const matchSearch = tokens.every(token => searchable.includes(token));
     if (filter === 'low') return matchSearch && i.stock <= i.minStock;
