@@ -49,10 +49,10 @@ export default function Index() {
   const go = (p: string) => { setPage(p as Page); setMoreOpen(false); window.scrollTo({ top: 0, behavior: 'auto' }); };
   const common = { onBack: () => go('dashboard') };
   const content = page === 'billing' ? <BillingScreen {...common} items={items} customers={customers} invoices={invoices} payments={payments} />
-    : page === 'inventory' ? <InventoryPage {...common} />
-    : page === 'customers' ? <CustomersPage {...common} />
-    : page === 'payments' ? <PaymentsPage {...common} customers={customers} payments={payments} invoices={invoices} />
-    : page === 'invoices' ? <InvoicesPage invoices={invoices} onBack={common.onBack} />
+    : page === 'inventory' ? <InventoryPage key={pageSearch?.key ?? 'inventory'} {...common} initialSearch={pageSearch?.page === 'inventory' ? pageSearch.query : ''} />
+    : page === 'customers' ? <CustomersPage key={pageSearch?.key ?? 'customers'} {...common} initialSearch={pageSearch?.page === 'customers' ? pageSearch.query : ''} />
+    : page === 'payments' ? <PaymentsPage key={pageSearch?.key ?? 'payments'} {...common} initialSearch={pageSearch?.page === 'payments' ? pageSearch.query : ''} />
+    : page === 'invoices' ? <InvoicesPage key={pageSearch?.key ?? 'invoices'} invoices={invoices} onBack={common.onBack} initialSearch={pageSearch?.page === 'invoices' ? pageSearch.query : ''} />
     : page === 'reports' ? <ReportsPage {...common} invoices={invoices} items={items} customers={customers} payments={payments} />
     : <Dashboard invoices={invoices} items={items} customers={customers} payments={payments} customerCount={customers?.length ?? 0} itemCount={items?.length ?? 0} onNavigate={go} />;
   const ready = invoices !== undefined && customers !== undefined && items !== undefined && payments !== undefined;
