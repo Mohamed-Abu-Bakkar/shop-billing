@@ -41,6 +41,20 @@ const matchesItemSearch = (query: string, fields: unknown[]) => {
   return remainingQuery.split(/\s+/).filter(Boolean).every(token => haystack.includes(token));
 };
 
+
+const itemSearchRank = (query: string, fields: unknown[]) => {
+  const q = normalizeItemText(query).trim();
+  if (!q) return 0;
+  const name = normalizeItemText(String(fields[0] ?? ''));
+  const values = fields.map(value => normalizeItemText(String(value ?? '')));
+  if (name === q) return 0;
+  if (name.startsWith(q)) return 1;
+  if (name.includes(q)) return 2;
+  if (values.some(value => value === q)) return 3;
+  if (values.some(value => value.startsWith(q))) return 4;
+  return 5;
+};
+
 const money = (value: number) => '₹' + value.toLocaleString('en-IN');
 
 const tabItems: { id: SearchTab; label: string }[] = [
