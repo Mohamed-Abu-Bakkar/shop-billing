@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'convex/react';
 import { Item, Category, Unit } from '@/types';
 import { generateId } from '@/lib/id';
@@ -9,13 +9,15 @@ import { Pencil, Trash2 } from 'lucide-react';
 
 interface InventoryPageProps {
   onBack: () => void;
+  initialSearch?: string;
 }
 
 const CATEGORIES: Category[] = ['Wire', 'Switch', 'Bulb', 'Fan', 'Motor', 'PVC', 'MCB', 'Other'];
 const UNITS: Unit[] = ['pc', 'mtr', 'box', 'pkt'];
 
-export default function InventoryPage({ onBack }: InventoryPageProps) {
-  const [search, setSearch] = useState('');
+export default function InventoryPage({ onBack, initialSearch = '' }: InventoryPageProps) {
+  const [search, setSearch] = useState(initialSearch);
+  useEffect(() => setSearch(initialSearch), [initialSearch]);
   const [showForm, setShowForm] = useState(false);
   const [editItem, setEditItem] = useState<Item | null>(null);
   const [filter, setFilter] = useState<'all' | 'low' | 'dead'>('all');
@@ -25,7 +27,8 @@ export default function InventoryPage({ onBack }: InventoryPageProps) {
   const removeItem = useMutation(api.shop.deleteItem);
 
   const filtered = items.filter(i => {
-    const matchSearch = i.name.toLowerCase().includes(search.toLowerCase()) || i.brand.toLowerCase().includes(search.toLowerCase());
+    const query = search.trim().toLowerCase();
+    const matchSearch = !query || [i.name, i.brand, i.category, i.unit, ...i.alternates].some(value => value.toLowerCase().includes(query));
     if (filter === 'low') return matchSearch && i.stock <= i.minStock;
     if (filter === 'dead') {
       const daysSince = i.lastSoldAt ? (Date.now() - new Date(i.lastSoldAt).getTime()) / 86400000 : 999;
