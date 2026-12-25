@@ -15,7 +15,24 @@ interface BillingScreenProps {
   payments?: any[];
 }
 
-export default function BillingScreen({ onBack, items = [], customers = [], invoices = [], payments = [] }: BillingScreenProps) {
+const normalizeItemText = (value: string) => value.normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/[“”″]/g, '"');
+const matchesItemSearch = (query: string, fields: string[]) => {
+  const rawQuery = normalizeItemText(query).trim();
+  if (!rawQuery) return true;
+  // Treat an explicitly quoted inch measurement as one complete size token.
+  // This prevents 2" from matching the "2" inside 1/2" or 2 1/2".
+  const inchPattern = /(^|[^\\d/])(\\d+(?:\\s+\\d+)?(?:\\/\\d+)?)\\s*(?:"|in\\b|inch(?:es)?\\b)/g;
+  const measurements = [...rawQuery.matchAll(inchPattern)].map(match => match[2].replace(/\\s+/g, ''));
+  let remainingQuery = rawQuery.replace(inchPattern, ' ').replace(/["“”″]/g, ' ').replace(/\\s+/g, ' ').trim();
+  const haystack = normalizeItemText(fields.join(' '));
+  for (const measurement of measurements) {
+    const escaped = measurement.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\export default function BillingScreen');
+    const exactInch = new RegExp('(^|[^\\d/])' + escaped + '\\s*(?:"|in\\b|inch(?:es)?\\b)', 'i');
+    if (!exactInch.test(haystack)) return false;
+  }
+  const tokens = remainingQuery.split(/\\s+/).filter(Boolean);
+  return tokens.every(token => haystack.includes(token));
+};\n\nexport default function BillingScreen({ onBack, items = [], customers = [], invoices = [], payments = [] }: BillingScreenProps) {
   const [mode, setMode] = useState<'Retail' | 'Wholesale'>('Wholesale');
   const [templateType, setTemplateType] = useState<'bill' | 'quotation'>('bill');
   const [search, setSearch] = useState('');
