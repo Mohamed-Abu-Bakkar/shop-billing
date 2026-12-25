@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useMutation, useQuery } from 'convex/react';
 import { Customer, Invoice, Payment } from '@/types';
 import { generateId } from '@/lib/id';
@@ -9,19 +9,23 @@ import { LoadingButton } from './ui/loading-button';
 
 interface PaymentsPageProps {
   onBack: () => void;
+  initialSearch?: string;
 }
 
-export default function PaymentsPage({ onBack }: PaymentsPageProps) {
+export default function PaymentsPage({ onBack, initialSearch = '' }: PaymentsPageProps) {
   const [showForm, setShowForm] = useState(false);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(initialSearch);
+  useEffect(() => setSearch(initialSearch), [initialSearch]);
   const customers = (useQuery(api.shop.listCustomers, {}) ?? []) as Customer[];
   const payments = (useQuery(api.shop.listPayments, {}) ?? []) as Payment[];
   const invoices = (useQuery(api.shop.listInvoices, {}) ?? []) as Invoice[];
   const applyCustomerPayment = useMutation(api.shop.applyCustomerPayment);
 
-  const filtered = payments.filter((p) =>
-    p.customerName.toLowerCase().includes(search.toLowerCase()),
-  );
+  const filtered = payments.filter((p) => {
+    const linkedInvoice = invoices.find(invoice => invoice.id === p.invoiceId);
+    const haystack = [p.customerName, p.method, p.amount, linkedInvoice?.invoiceNo, new Date(p.createdAt).toLocaleDateString('en-IN')].join(' ').toLowerCase();
+    return !search.trim() || search.trim().toLowerCase().split(/\s+/).every(token => haystack.includes(token));
+  });
 
   const totalReceived = payments.reduce((sum, p) => sum + p.amount, 0);
   const invoiceMap = new Map(invoices.map((inv) => [inv.id, inv.invoiceNo]));
