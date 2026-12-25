@@ -130,7 +130,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{c
 /* WhatsApp-inspired global search */
 .global-search-trigger{display:flex;align-items:center;gap:10px;min-width:220px;padding:9px 12px;border:1px solid hsl(var(--border));border-radius:12px;background:hsl(var(--card));color:hsl(var(--muted-foreground));font-size:13px;transition:border-color .18s,background .18s}
 .global-search-trigger:hover{border-color:hsl(var(--primary));background:hsl(var(--muted))}
-.global-search-trigger kbd,.global-search-close kbd,.global-search-footer kbd{font:600 10px/1.4 inherit;border:1px solid hsl(var(--border));border-radius:5px;padding:2px 5px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
+.global-search-trigger kbd,.global-search-close kbd,.global-search-footer kbd{font-family:inherit;font-size:10px;font-weight:600;line-height:1.4;border:1px solid hsl(var(--border));border-radius:5px;padding:2px 5px;background:hsl(var(--muted));color:hsl(var(--muted-foreground))}
 .global-search-trigger kbd{margin-left:auto}
 .global-search-backdrop{position:fixed;inset:0;z-index:1000;display:flex;align-items:flex-start;justify-content:center;padding:8vh 18px 24px;background:rgba(12,18,28,.48);backdrop-filter:blur(5px);animation:global-search-fade .16s ease-out}
 .global-search-dialog{width:min(720px,100%);max-height:min(760px,84vh);display:flex;flex-direction:column;overflow:hidden;border:1px solid hsl(var(--border));border-radius:20px;background:hsl(var(--card));box-shadow:0 28px 90px rgba(0,0,0,.28);animation:global-search-rise .18s ease-out}
@@ -144,7 +144,7 @@ input:not([type=checkbox]):not([type=radio]):not([type=range]),textarea,select{c
 .global-search-tabs{display:flex;gap:5px;padding:11px 16px;border-bottom:1px solid hsl(var(--border));overflow-x:auto}
 .global-search-tabs button{padding:7px 13px;border:0;border-radius:9px;background:transparent;color:hsl(var(--muted-foreground));font-size:12px;font-weight:600;white-space:nowrap}
 .global-search-tabs button:hover{background:hsl(var(--muted))}
-.global-search-tabs button.active{background:var(--primary);color:hsl(var(--primary-foreground))}
+.global-search-tabs button.active{background:hsl(var(--primary));color:hsl(var(--primary-foreground))}
 .global-search-content{min-height:210px;overflow-y:auto;padding:8px 10px 12px}
 .global-search-section-heading{display:flex;align-items:center;justify-content:space-between;padding:11px 9px 7px;color:hsl(var(--muted-foreground));font-size:10px;font-weight:800;letter-spacing:.1em}
 .global-search-section-heading span{display:flex;align-items:center;gap:7px}
