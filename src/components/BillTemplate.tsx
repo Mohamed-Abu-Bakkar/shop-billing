@@ -277,18 +277,18 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
           </div>
 
           {/* Items Table */}
-          <div className="mb-6">
-            <table className="w-full border-collapse border border-gray-300">
+          <div className="mb-6 min-w-0 bill-items-table-wrap">
+            <table className="bill-items-table w-full border-collapse border border-gray-300 table-fixed">
               <thead>
                 <tr className="bg-gray-100">
-                  <th className="border border-gray-300 px-2 py-1 text-left text-xs font-semibold">S.No</th>
-                  <th className="border border-gray-300 px-2 py-1 text-left text-xs font-semibold">Item Description</th>
-                  <th className="border border-gray-300 px-2 py-1 text-center text-xs font-semibold">Qty/Unit</th>
-                  <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Rate</th>
+                  <th className="hidden sm:table-cell w-10 border border-gray-300 px-2 py-1 text-left text-xs font-semibold">S.No</th>
+                  <th className="w-[56%] sm:w-auto border border-gray-300 px-1 sm:px-2 py-1 text-left text-xs font-semibold">Item Description</th>
+                  <th className="w-[20%] sm:w-auto border border-gray-300 px-1 sm:px-2 py-1 text-center text-xs font-semibold">Qty/Unit</th>
+                  <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Rate</th>
                   {hasDiscount && (
-                    <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Disc</th>
+                    <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Disc</th>
                   )}
-                  <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Amount</th>
+                  <th className="w-[24%] sm:w-auto border border-gray-300 px-1 sm:px-2 py-1 text-right text-xs font-semibold">Amount</th>
                 </tr>
               </thead>
               <tbody>
@@ -299,32 +299,27 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
 
                   return (
                     <tr key={item.itemId} className="hover:bg-gray-50">
-                      <td className="border border-gray-300 px-2 py-1 text-center text-xs">{index + 1}</td>
-                      <td className="border border-gray-300 px-2 py-1">
-                        <div>
-                          <div className="font-medium">{item.name}</div>
-                          {itemDetails && (
-                            <div className="text-sm text-gray-500">
-                              {/* Brand: {itemDetails.brand} | Category: {itemDetails.category} */}
-                              {item.warrantyExpiry && (
-                                <span className="ml-2 text-blue-600">
-                                  Warranty: {formatDate(item.warrantyExpiry)}
-                                </span>
-                              )}
+                      <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-center text-xs">{index + 1}</td>
+                      <td className="border border-gray-300 px-1 sm:px-2 py-1 align-top">
+                        <div className="min-w-0 whitespace-normal break-words">
+                          <div className="font-medium whitespace-normal break-words">{item.name}</div>
+                          {itemDetails && item.warrantyExpiry && (
+                            <div className="text-xs sm:text-sm text-blue-600 whitespace-normal break-words">
+                              Warranty: {formatDate(item.warrantyExpiry)}
                             </div>
                           )}
                         </div>
                       </td>
-                      <td className="border border-gray-300 px-2 py-1 text-center">
+                      <td className="border border-gray-300 px-1 sm:px-2 py-1 text-center text-xs sm:text-sm whitespace-normal break-words">
                         {item.qty} {itemDetails?.unit || 'pc'}
                       </td>
-                      <td className="border border-gray-300 px-2 py-1 text-right">{formatCurrency(item.price)}</td>
+                      <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right">{formatCurrency(item.price)}</td>
                       {hasDiscount && (
-                        <td className="border border-gray-300 px-2 py-1 text-right">
+                        <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right">
                           {item.discount > 0 ? `${item.discount}% (${formatCurrency(discountAmount)})` : '-'}
                         </td>
                       )}
-                      <td className="border border-gray-300 px-2 py-1 text-right font-semibold">{formatCurrency(itemTotal)}</td>
+                      <td className="border border-gray-300 px-1 sm:px-2 py-1 text-right text-xs sm:text-sm font-semibold whitespace-normal break-words">{formatCurrency(itemTotal)}</td>
                     </tr>
                   );
                 })}
