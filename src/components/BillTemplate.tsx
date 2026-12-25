@@ -282,13 +282,13 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
               <thead>
                 <tr className="bg-gray-100">
                   <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-left text-xs font-semibold">S.No</th>
-                  <th className="w-[55%] sm:w-auto border border-gray-300 px-2 py-1 text-left text-xs font-semibold">Item Description</th>
-                  <th className="w-[18%] sm:w-auto border border-gray-300 px-1 sm:px-2 py-1 text-center text-xs font-semibold">Qty/Unit</th>
+                  <th className="border border-gray-300 px-2 py-1 text-left text-xs font-semibold">Item Description</th>
+                  <th className="border border-gray-300 px-2 py-1 text-center text-xs font-semibold">Qty/Unit</th>
                   <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Rate</th>
                   {hasDiscount && (
                     <th className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Disc</th>
                   )}
-                  <th className="w-[27%] sm:w-auto border border-gray-300 px-1 sm:px-2 py-1 text-right text-xs font-semibold">Amount</th>
+                  <th className="border border-gray-300 px-2 py-1 text-right text-xs font-semibold">Amount</th>
                 </tr>
               </thead>
               <tbody>
@@ -300,9 +300,9 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
                   return (
                     <tr key={item.itemId} className="hover:bg-gray-50">
                       <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-center text-xs">{index + 1}</td>
-                      <td className="border border-gray-300 px-1 sm:px-2 py-1 break-words">
-                        <div className="min-w-0 break-words">
-                          <div className="font-medium break-words">{item.name}</div>
+                      <td className="border border-gray-300 px-2 py-1">
+                        <div>
+                          <div className="font-medium">{item.name}</div>
                           {itemDetails && (
                             <div className="text-sm text-gray-500">
                               {/* Brand: {itemDetails.brand} | Category: {itemDetails.category} */}
@@ -315,7 +315,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
                           )}
                         </div>
                       </td>
-                      <td className="border border-gray-300 px-1 sm:px-2 py-1 text-center text-xs sm:text-sm break-words">
+                      <td className="border border-gray-300 px-2 py-1 text-center">
                         {item.qty} {itemDetails?.unit || 'pc'}
                       </td>
                       <td className="hidden sm:table-cell border border-gray-300 px-2 py-1 text-right">{formatCurrency(item.price)}</td>
@@ -324,7 +324,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
                           {item.discount > 0 ? `${item.discount}% (${formatCurrency(discountAmount)})` : '-'}
                         </td>
                       )}
-                      <td className="border border-gray-300 px-1 sm:px-2 py-1 text-right text-xs sm:text-sm font-semibold break-words">{formatCurrency(itemTotal)}</td>
+                      <td className="border border-gray-300 px-2 py-1 text-right font-semibold">{formatCurrency(itemTotal)}</td>
                     </tr>
                   );
                 })}
@@ -334,7 +334,7 @@ export default function BillTemplate({ customer, invoice, onClose, onDelete, typ
 
           {/* Totals */}
           <div className="mb-6" style={{ display: 'flex', justifyContent: 'flex-end' }}>
-            <div style={{ width: 160, maxWidth: '100%' }}>
+            <div style={{ width: 160 }}>
               <div style={{ borderTop: '4px solid #1f2937', paddingTop: 8 }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', paddingTop: 2, paddingBottom: 2 }}>
                   <span style={{ color: '#4b5563' }}>Subtotal</span>
