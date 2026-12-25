@@ -103,7 +103,10 @@ export default function BillingScreen({ onBack, items = [], customers = [], invo
     setClientSearch('');
   }, [selectedCustomerId]);
 
-  const filteredItems = items.filter((item) => matchesItemSearch(search, [item.name, item.brand, item.category, item.unit, ...item.alternates])).slice(0, 20);
+  const filteredItems = items
+    .filter((item) => matchesItemSearch(search, [item.name, item.brand, item.category, item.unit, ...item.alternates]))
+    .sort((a, b) => itemSearchRank(search, [a.name, a.brand, a.category, a.unit, ...a.alternates]) - itemSearchRank(search, [b.name, b.brand, b.category, b.unit, ...b.alternates]))
+    .slice(0, 20);
 
   const customerSearchTokens = customerSearch.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const filteredCustomers = customers.filter((customer) => {
